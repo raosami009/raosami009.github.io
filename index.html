@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="en" data-scene="profile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Rao Abdul Rehman — Full-Stack Software Engineer. An interactive portfolio of web, AI and platform work.">
+<meta name="color-scheme" content="dark light">
+<title>Rao Abdul Rehman — Full-Stack Software Engineer</title>
+<script>
+/* Apply the saved theme (or the system preference) before first paint, so there is no flash. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('developer-card-theme'); } catch (e) {}
+  document.documentElement.dataset.theme = (t === 'light' || t === 'dark') ? t
+    : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+})();
+</script>
+<style>
+/* =====================================================================
+   1. TOKENS & THEMES
+   ===================================================================== */
+:root {
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+
+  /* Dark theme (default) */
+  color-scheme: dark;
+  --bg: #070710;
+  --ink: #f8f4fb;
+  --muted: #cbbdce;
+  --glass: rgba(32, 24, 47, .62);
+  --line: rgba(255, 240, 255, .22);
+  --chip: rgba(255, 255, 255, .07);
+  --chip-hover: rgba(255, 255, 255, .13);
+  --pink: #e64094;
+  --blue: #438bff;
+  --violet: #8257ed;
+  --green: #61d3a1;
+  --focus: #8fb6ff;
+  --shadow: 0 28px 90px rgba(0, 0, 0, .5);
+  --aura-1: #5921a980;
+  --aura-2: #00779b76;
+  --aura-3: #d7186c68;
+
+  /* Portal */
+  --veil: radial-gradient(circle at 50% 50%, #1b1036 0%, #0a0716 45%, #030307 100%);
+  --ring: rgba(222, 204, 255, .62);
+  --ring-glow: rgba(150, 110, 255, .34);
+  --ring-hot: #ffffff;
+  --field: radial-gradient(circle, rgba(170, 130, 255, .38), rgba(230, 64, 148, .14) 45%, transparent 70%);
+  --core: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(190, 160, 255, .75) 16%, rgba(110, 70, 230, .32) 38%, transparent 68%);
+
+  /* Project universe */
+  --u-bg: #05050c;
+  --u-glow-1: rgba(110, 64, 220, .30);
+  --u-glow-2: rgba(40, 120, 210, .20);
+  --grid: rgba(190, 170, 255, .12);
+  --w-surface: linear-gradient(180deg, rgba(30, 24, 48, .9), rgba(15, 12, 27, .94));
+  --w-line: rgba(255, 240, 255, .13);
+  --w-shadow: 0 30px 70px -24px rgba(0, 0, 0, .75);
+  --surface-strong: #110e1c;
+  --acc-tj: #63d398;
+  --acc-op: #33d6d2;
+  --acc-mk: #ff63ad;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eee8f1;
+  --ink: #281b32;
+  --muted: #6b5871;
+  --glass: rgba(255, 255, 255, 0.66);
+  --line: rgba(70, 38, 81, .18);
+  --chip: rgba(255, 255, 255, .55);
+  --chip-hover: rgba(255, 255, 255, .9);
+  --pink: #b7196b;
+  --blue: #286cd7;
+  --violet: #6744d3;
+  --green: #147854;
+  --focus: #286cd7;
+  --shadow: 0 28px 75px rgba(72, 38, 85, .2);
+  --aura-1: #9b6cf04d;
+  --aura-2: #36a9d040;
+  --aura-3: #ff6fae3a;
+
+  --veil: radial-gradient(circle at 50% 50%, #ffffff 0%, #f0e8f9 45%, #d8cae9 100%);
+  --ring: rgba(103, 68, 211, .55);
+  --ring-glow: rgba(150, 110, 240, .28);
+  --ring-hot: #6744d3;
+  --field: radial-gradient(circle, rgba(150, 110, 240, .32), rgba(183, 25, 107, .1) 45%, transparent 70%);
+  --core: radial-gradient(circle, #ffffff 0%, rgba(214, 196, 255, .9) 18%, rgba(150, 110, 240, .32) 42%, transparent 68%);
+
+  --u-bg: #ece6f3;
+  --u-glow-1: rgba(150, 110, 240, .28);
+  --u-glow-2: rgba(80, 160, 230, .2);
+  --grid: rgba(103, 68, 211, .13);
+  --w-surface: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(250, 247, 253, .9));
+  --w-line: rgba(70, 38, 81, .13);
+  --w-shadow: 0 30px 60px -26px rgba(72, 38, 85, .38);
+  --surface-strong: #fbf9fd;
+  --acc-tj: #1c7a4b;
+  --acc-op: #08777a;
+  --acc-mk: #b7196b;
+}
+/* Without backdrop-filter, glass needs to be more opaque to stay readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: rgba(24, 18, 36, .95); }
+  [data-theme="light"] { --glass: rgba(255, 255, 255, .94); }
+}
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+svg { flex: none; }
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Smooth colour change only while the theme is switching. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease !important;
+}
+
+[data-scene="universe"] { overflow: hidden; }
+[data-scene="transit"] body { pointer-events: none; }
+[data-scene="transit"] :is(.aura, .profile-scene, .portal-veil, .portal-field, .ring, .portal-core, .universe, .space, .u-inner, .world, .u-bar, .u-intro) {
+  will-change: transform, opacity;
+}
+/* Only transform here: will-change: opacity would flatten the 3D tunnel. */
+[data-scene="transit"] .tunnel { will-change: transform; }
+
+.brand { display: flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 17px var(--pink); }
+.eyebrow { margin: 0 0 10px; color: var(--pink); font-size: .72rem; font-weight: 850; letter-spacing: .18em; text-transform: uppercase; }
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  color: inherit;
+  text-decoration: none;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color .25s, border-color .25s, transform .3s var(--ease-out);
+}
+.pill-btn:hover { background: var(--chip-hover); border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.pill-btn:active { transform: scale(.97); }
+
+.theme-toggle .i-moon, [data-theme="light"] .theme-toggle .i-sun { display: none; }
+[data-theme="light"] .theme-toggle .i-moon { display: block; }
+
+/* =====================================================================
+   3. PROFILE SCENE
+   ===================================================================== */
+.aura {
+  position: fixed;
+  inset: -8%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 12%, var(--aura-1), transparent 28rem),
+    radial-gradient(circle at 84% 86%, var(--aura-2), transparent 27rem),
+    radial-gradient(circle at 58% 69%, var(--aura-3), transparent 21rem);
+}
+
+.profile-scene {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, calc(100% - 40px));
+  margin: auto;
+  padding: 24px 0 40px;
+  transform-origin: 50% 50vh;
+}
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.note { margin: 0; color: var(--muted); font-size: .82rem; }
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: max(620px, calc(100vh - 110px));
+  padding: 32px 0;
+  overflow-x: clip;
+}
+/* A faint ring behind the card: the place the portal opens from. */
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(880px, 150vw);
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  opacity: .5;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 50%, #000 90%);
+  mask-image: linear-gradient(180deg, #000 10%, transparent 50%, #000 90%);
+}
+.halo::before { content: ""; position: absolute; inset: 9%; border: 1px solid var(--line); border-radius: 50%; opacity: .7; }
+
+.profile {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 100%);
+  padding: clamp(24px, 5vw, 48px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .13), transparent 32%), var(--glass);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .25);
+  -webkit-backdrop-filter: blur(23px) saturate(135%);
+  backdrop-filter: blur(23px) saturate(135%);
+}
+.profile::before {
+  content: "";
+  position: absolute;
+  inset: -15% -25% auto;
+  width: 150%;
+  height: 40%;
+  background: linear-gradient(105deg, transparent 26%, rgba(255, 255, 255, .18) 49%, transparent 68%);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.profile > * { position: relative; z-index: 1; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.availability { display: flex; align-items: center; gap: 9px; font-size: .79rem; font-weight: 750; }
+.availability i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(97, 211, 161, .5); animation: pulse 2.4s infinite; }
+
+.identity { margin-top: 38px; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 22px;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 850;
+  letter-spacing: .02em;
+  box-shadow: inset 0 1px 0 #ffffff66, 0 12px 30px -10px rgba(98, 80, 240, .6);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.05rem, 9.6vw, 4.1rem);
+  font-weight: 850;
+  line-height: .95;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.role { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 1.02rem; font-weight: 720; }
+.role::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--pink), var(--violet)); }
+.intro { max-width: 500px; margin: 18px 0 0; color: var(--muted); font-size: .96rem; line-height: 1.7; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.skills li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 7px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--chip);
+  font-size: .8rem;
+  font-weight: 800;
+  transition: transform .35s var(--ease-out), border-color .25s, background-color .25s;
+}
+.skills li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--pink) 45%, var(--line)); background: var(--chip-hover); }
+.skills b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--pink) 16%, transparent);
+  color: var(--pink);
+  font-size: .68rem;
+}
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--chip);
+  font-size: .8rem;
+  font-weight: 800;
+  transition: background-color .25s, border-color .25s, color .25s, transform .3s var(--ease-out);
+}
+.action:hover { background: var(--chip-hover); }
+.action:active { transform: scale(.98); }
+.action .i-check { display: none; }
+.action.is-done { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
+.action.is-done .i-copy { display: none; }
+.action.is-done .i-check { display: block; }
+
+.explore {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 62px;
+  margin-top: 12px;
+  padding: 0 9px 0 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #c42c7b, #9e2aa0 50%, #6b45dc);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 850;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 36px -14px rgba(196, 44, 123, .7), inset 0 1px 0 rgba(255, 255, 255, .3);
+  transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out);
+}
+.explore::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .26) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .9s var(--ease-out);
+}
+.explore:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -16px rgba(196, 44, 123, .85), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.explore:hover::before { transform: translateX(120%); }
+.explore:active { transform: scale(.985); }
+.explore-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .4s var(--ease-out);
+}
+.explore:hover .explore-arrow { transform: translateX(3px); }
+.explore.is-launching .explore-arrow { transform: translateX(6px) scale(.92); }
+
+/* =====================================================================
+   4. PORTAL
+   ===================================================================== */
+.portal-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: var(--veil);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.portal {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 900px;
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-scene="transit"] :is(.portal, .portal-veil) { visibility: visible; }
+.portal-field {
+  position: absolute;
+  width: min(74vmin, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--field);
+  opacity: 0;
+}
+/* Rings sit at increasing depth inside one 3D tunnel. Opacity is only ever
+   set on the rings, never on .tunnel, so the 3D context is never flattened. */
+.tunnel { position: relative; width: min(66vmin, 600px); aspect-ratio: 1; transform-style: preserve-3d; }
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+  box-shadow: 0 0 26px var(--ring-glow), inset 0 0 26px var(--ring-glow);
+  opacity: 0;
+}
+.ring:nth-child(2) { transform: translateZ(-300px); }
+.ring:nth-child(3) { transform: translateZ(-600px); }
+.ring:nth-child(4) { transform: translateZ(-900px); }
+.ring:nth-child(5) { transform: translateZ(-1200px); }
+@supports (mask-image: radial-gradient(#000, #000)) or (-webkit-mask-image: radial-gradient(#000, #000)) {
+  .ring::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 52%, var(--ring-hot) 70%, transparent 86%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  }
+}
+.portal-core { position: absolute; inset: -22%; border-radius: 50%; background: var(--core); opacity: 0; transform: translateZ(-1500px); }
+
+/* =====================================================================
+   5. PROJECT UNIVERSE
+   ===================================================================== */
+.universe {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--u-bg);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+}
+[data-scene="transit"] .universe { visibility: visible; }
+[data-scene="universe"] .universe { visibility: visible; opacity: 1; }
+[data-scene="universe"] .profile-scene { visibility: hidden; }
+
+.space { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.space::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 45% at 50% 0%, var(--u-glow-1), transparent 70%),
+    radial-gradient(55% 40% at 50% 82%, var(--u-glow-2), transparent 72%);
+}
+.space-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -4%;
+  height: 56%;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center top;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 82%);
+  mask-image: linear-gradient(to top, #000, transparent 82%);
+}
+.space-horizon { position: absolute; left: 0; right: 0; top: 46%; height: 1px; background: linear-gradient(90deg, transparent, var(--ring), transparent); opacity: .3; }
+
+.u-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px max(24px, calc((100% - 1320px) / 2));
+  background: linear-gradient(var(--u-bg) 35%, transparent);
+}
+.u-actions { display: flex; align-items: center; gap: 8px; }
+.return-btn .icon { transition: transform .35s var(--ease-out); }
+.return-btn:hover .icon { transform: translateX(-3px); }
+
+.u-inner { position: relative; z-index: 1; width: min(1320px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 56px; }
+.u-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; margin: 18px 0 clamp(28px, 4vw, 48px); }
+.u-intro h2 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1; letter-spacing: -.04em; }
+.u-intro p { max-width: 42ch; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+
+.worlds { display: grid; gap: clamp(18px, 2vw, 32px); margin: 0; padding: 0; list-style: none; perspective: 1800px; perspective-origin: 50% 30%; }
+.slot { transform-style: preserve-3d; }
+
+.world {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--w-line);
+  border-radius: 18px;
+  background: var(--w-surface);
+  box-shadow: var(--w-shadow);
+  transition: transform .55s var(--ease-out), border-color .35s, box-shadow .55s var(--ease-out);
+}
+[data-project="tijara"] { --accent: var(--acc-tj); }
+[data-project="ocean"] { --accent: var(--acc-op); }
+[data-project="marketplace"] { --accent: var(--acc-mk); }
+.world::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: .5;
+  transition: opacity .4s;
+}
+.world:hover, .world:focus-within {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--w-line));
+  box-shadow: var(--w-shadow), 0 40px 90px -40px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.world:hover::before, .world:focus-within::before { opacity: 1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .world:hover { transform: translateZ(36px) scale(1.02); }
+  .world:hover .preview img { transform: scale(1.025); }
+}
+.world:active { transform: scale(.99); }
+
+.world .preview { margin: 10px 10px 0; }
+.world-info { display: flex; flex: 1; flex-direction: column; padding: 18px 20px 18px; }
+.world-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 10px; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.world-meta .num { color: var(--accent); }
+.world h3 { margin: 0; font-size: clamp(1.3rem, 1.7vw, 1.65rem); line-height: 1.1; letter-spacing: -.03em; }
+.world-desc { margin: 10px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tags li { padding: 4px 9px; border: 1px solid var(--w-line); border-radius: 999px; background: var(--chip); font-size: .7rem; font-weight: 750; }
+.view {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 16px 0 2px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.view .icon { transition: transform .35s var(--ease-out); }
+.world:hover .view .icon { transform: translateX(4px); }
+/* The whole card is the click / tap target for its "View details" button. */
+.view::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 18px; }
+.view:focus-visible { outline: none; }
+.view:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.u-footer { display: flex; justify-content: center; margin-top: 48px; }
+
+/* Desktop: three environments arranged on a gentle arc around the viewer. */
+@media (min-width: 1180px) {
+  .worlds { grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr); align-items: start; }
+  .slot:nth-child(1) { margin-top: 56px; transform: rotateY(12deg) translateZ(-30px); transform-origin: 100% 50%; }
+  .slot:nth-child(3) { margin-top: 112px; transform: rotateY(-12deg) translateZ(-30px); transform-origin: 0 50%; }
+}
+/* Tablet: lighter perspective. Each card pivots on its outer edge, so the
+   inner edge recedes slightly and nothing is pushed past the viewport. */
+@media (min-width: 900px) and (max-width: 1179px) {
+  .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; perspective: 2400px; }
+  .slot:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; transform: rotateY(-4deg); transform-origin: 100% 50%; }
+  .slot:nth-child(odd) { grid-column: 1; transform: rotateY(4deg); transform-origin: 0 50%; }
+}
+@media (min-width: 761px) and (max-width: 899px) {
+  .worlds { perspective: 2400px; }
+  .slot { width: min(640px, 88%); }
+  .slot:nth-child(odd) { justify-self: start; transform: rotateY(4deg); transform-origin: 0 50%; }
+  .slot:nth-child(even) { justify-self: end; transform: rotateY(-4deg); transform-origin: 100% 50%; }
+}
+
+/* =====================================================================
+   6. PROJECT PREVIEWS: real product screenshots, so each product keeps
+      its own branding exactly as shipped.
+   ===================================================================== */
+.preview { position: relative; overflow: hidden; isolation: isolate; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 40px -22px rgba(0, 0, 0, .6); }
+.preview img { display: block; width: 100%; height: auto; transition: transform .7s var(--ease-out); transform-origin: 50% 0; }
+/* Desktop app shots already include their own window title bar. */
+.preview-app { background: #0b0e13; }
+/* Website shots get a light browser frame. */
+.shot-bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-bottom: 1px solid #e4e7ee; background: #f5f7fa; }
+.shot-bar i { width: 8px; height: 8px; border-radius: 50%; background: #d2d7e1; }
+.shot-bar span { flex: 0 1 42%; height: 12px; margin: 0 auto; border: 1px solid #e4e7ee; border-radius: 6px; background: #fff; }
+
+/* =====================================================================
+   7. PROJECT DETAILS (native <dialog>)
+   ===================================================================== */
+.detail {
+  width: min(1080px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--w-line);
+  border-radius: 22px;
+  background: var(--surface-strong);
+  color: var(--ink);
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .6);
+}
+.detail[open] { display: flex; animation: detail-in .45s var(--ease-out); }
+.detail::backdrop { background: rgba(5, 4, 12, .66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+[data-theme="light"] .detail::backdrop { background: rgba(60, 40, 80, .34); }
+.detail[open]::backdrop { animation: fade-in .35s ease; }
+.detail.is-closing { animation: detail-out .24s ease forwards; }
+.detail.is-closing::backdrop { animation: fade-out .24s ease forwards; }
+.detail-shell { display: grid; flex: 1; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 0; overflow: auto; }
+.detail-media {
+  display: flex;
+  align-items: center;
+  padding: clamp(14px, 2.4vw, 28px);
+  background: radial-gradient(80% 70% at 30% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), var(--chip);
+  border-right: 1px solid var(--w-line);
+}
+.detail-media .preview { width: 100%; }
+.detail-body { display: flex; flex-direction: column; padding: clamp(20px, 3vw, 32px); }
+.detail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.detail-meta { margin: 0; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.detail-meta span:first-child { margin-right: 10px; color: var(--accent); }
+.detail h2 { margin: 14px 0 0; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; letter-spacing: -.035em; }
+.detail-desc p { margin: 12px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+.detail h3 { margin: 24px 0 10px; color: var(--muted); font-size: .68rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+.features { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.features li { display: flex; align-items: baseline; gap: 10px; font-size: .9rem; line-height: 1.45; }
+.features li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); transform: translateY(-2px); }
+.detail .tags { margin-top: 0; }
+.detail-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.detail-links[hidden] { display: none; }
+.detail-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 24px; }
+.detail-nav .pill-btn { margin-top: 4px; }
+
+/* =====================================================================
+   8. TOAST & KEYFRAMES
+   ===================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 30;
+  max-width: calc(100% - 32px);
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--glass);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  font-size: .85rem;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 15px);
+  transition: opacity .25s, transform .35s var(--ease-out);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { border-color: color-mix(in srgb, var(--pink) 60%, transparent); }
+
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(97, 211, 161, 0); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes detail-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes detail-out { to { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+/* =====================================================================
+   9. RESPONSIVE
+   ===================================================================== */
+@media (max-width: 860px) {
+  .detail-shell { grid-template-columns: 1fr; }
+  .detail-media { border-right: 0; border-bottom: 1px solid var(--w-line); }
+}
+@media (max-width: 760px) {
+  .profile-scene { width: min(100% - 28px, 620px); padding-top: 18px; }
+  .note { display: none; }
+  .stage { min-height: 0; padding: 28px 0 8px; }
+  .identity { margin-top: 30px; }
+  .actions { grid-template-columns: 1fr; }
+  .u-inner { width: calc(100% - 28px); }
+  .u-bar { padding: 12px 14px; }
+  .detail { width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 18px; }
+  .detail-nav .pill-btn { padding: 0 12px; }
+  /* Lighter portal on small screens. */
+  .ring:nth-child(n + 4) { display: none; }
+}
+@media (max-width: 420px) {
+  .profile { padding: 22px; border-radius: 22px; }
+  .theme-label { display: none; }
+  .theme-toggle { padding: 0 11px; }
+  .u-bar .brand { display: none; }
+  .u-bar { justify-content: flex-end; }
+  .world-info { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     PROFILE SCENE
+     ===================================================================== -->
+<div class="aura" aria-hidden="true"></div>
+
+<div class="profile-scene" id="profile-scene">
+  <header class="top">
+    <div class="brand"><i aria-hidden="true"></i>Rao / Engineering</div>
+    <p class="note">Building practical, polished digital products.</p>
+  </header>
+
+  <main class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <section class="profile" aria-labelledby="name">
+      <div class="card-top">
+        <span class="availability"><i aria-hidden="true"></i>Available for opportunities</span>
+        <button class="pill-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <span class="theme-label">Theme</span>
+        </button>
+      </div>
+
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">RA</div>
+        <h1 id="name">Rao Abdul<br>Rehman</h1>
+        <p class="role">Full-Stack Software Engineer</p>
+        <p class="intro">I build modern web applications and scalable digital solutions, focusing on clean interfaces, reliable backend systems and practical software solutions.</p>
+      </div>
+
+      <ul class="skills" aria-label="Technical skills">
+        <li><b aria-hidden="true">R</b>React.js</li>
+        <li><b aria-hidden="true">N</b>Node.js</li>
+        <li><b aria-hidden="true">Py</b>Python</li>
+      </ul>
+
+      <div class="actions">
+        <button class="action" id="copy-email" type="button">
+          <svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="label">Copy Email</span>
+        </button>
+        <button class="action" id="download-card" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span>Download Contact Card</span>
+        </button>
+      </div>
+
+      <button class="explore" id="explore" type="button">
+        <span>Explore my work</span>
+        <span class="explore-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </section>
+  </main>
+</div>
+
+<!-- =====================================================================
+     PORTAL (decorative layers, animated by JavaScript)
+     ===================================================================== -->
+<div class="portal-veil" id="portal-veil" aria-hidden="true"></div>
+<div class="portal" id="portal" aria-hidden="true">
+  <div class="portal-field" id="portal-field"></div>
+  <div class="tunnel" id="tunnel">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div class="portal-core" id="portal-core"></div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     PROJECT UNIVERSE
+     ===================================================================== -->
+<section class="universe" id="universe" aria-labelledby="universe-title" inert>
+  <div class="space" aria-hidden="true"><div class="space-horizon"></div><div class="space-floor"></div></div>
+
+  <header class="u-bar">
+    <div class="brand"><i aria-hidden="true"></i>Rao / Work</div>
+    <div class="u-actions">
+      <button class="pill-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <span class="theme-label">Theme</span>
+      </button>
+      <button class="pill-btn return-btn" type="button" data-action="return">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Return to profile
+      </button>
+    </div>
+  </header>
+
+  <div class="u-inner">
+    <div class="u-intro">
+      <div>
+        <p class="eyebrow">Project universe</p>
+        <h2 id="universe-title" tabindex="-1">Selected work</h2>
+      </div>
+      <p>Three products, each presented in its own environment. Select a project to see its details.</p>
+    </div>
+
+    <ol class="worlds" aria-label="Projects">
+      <li class="slot">
+        <article class="world" data-project="tijara" aria-labelledby="tijara-title">
+          <div class="preview preview-app" role="img" aria-label="Tijara POS till screen: a bill with two items, offers and line discounts, the total payable, and keyboard shortcuts such as F10 to pay, F5 to hold and F6 to recall">
+            <img src="assets/tijara-pos.webp" width="1672" height="941" alt="" decoding="async">
+          </div>
+          <div class="world-info"></div>
+        </article>
+      </li>
+
+      <li class="slot">
+        <article class="world" data-project="ocean" aria-labelledby="ocean-title">
+          <div class="preview" role="img" aria-label="Ocean Panel website: “Bring your SMS traffic. Get paid every Tuesday.” Weekly payouts, 69 destinations, a $35 minimum payout, and payment by USDT, Wise or bank wire">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+            <img src="assets/ocean-panel.webp" width="1903" height="826" alt="" decoding="async">
+          </div>
+          <div class="world-info"></div>
+        </article>
+      </li>
+
+      <li class="slot">
+        <article class="world" data-project="marketplace" aria-labelledby="marketplace-title">
+          <div class="preview" role="img" aria-label="OpenDeal website: “Trade Game Goods Safely.” A peer-to-peer marketplace for game coins, account boosting, accounts and farming, with escrow-protected deals, USDT payments and verified sellers">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+            <img src="assets/opendeal.webp" width="1905" height="826" alt="" decoding="async">
+          </div>
+          <div class="world-info"></div>
+        </article>
+      </li>
+    </ol>
+
+    <div class="u-footer">
+      <button class="pill-btn return-btn" type="button" data-action="return">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Return to profile
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PROJECT DETAILS
+     ===================================================================== -->
+<dialog class="detail" id="detail" aria-labelledby="detail-title">
+  <div class="detail-shell">
+    <div class="detail-media" id="detail-media"></div>
+    <div class="detail-body">
+      <div class="detail-head">
+        <p class="detail-meta"><span id="detail-num"></span><span id="detail-cat"></span></p>
+        <button class="pill-btn" id="detail-close" type="button" aria-label="Close project details">
+          Close
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h2 id="detail-title"></h2>
+      <div class="detail-desc" id="detail-desc"></div>
+      <h3>Key features</h3>
+      <ul class="features" id="detail-features"></ul>
+      <h3 id="detail-stack-title">Technology stack</h3>
+      <ul class="tags" id="detail-stack" aria-labelledby="detail-stack-title"></ul>
+      <div class="detail-links" id="detail-links" hidden></div>
+      <nav class="detail-nav" aria-label="Project navigation">
+        <button class="pill-btn" id="detail-prev" type="button">← Previous</button>
+        <button class="pill-btn" id="detail-next" type="button">Next →</button>
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ===================================================================
+     CONFIGURATION & CONTENT
+     =================================================================== */
+  const CONFIG = {
+    // Contact email. Copy Email and the contact card (.vcf) use it.
+    email: 'raoabdulrehman207@gmail.com',
+    themeKey: 'developer-card-theme',
+  };
+
+  const PERSON = { first: 'Rao Abdul', last: 'Rehman', full: 'Rao Abdul Rehman', title: 'Full-Stack Software Engineer' };
+
+  // links: add { label: 'GitHub', href: 'https://…' } entries to show link buttons in the details view.
+  const PROJECTS = [
+    {
+      id: 'tijara',
+      number: '01',
+      name: 'Tijara POS',
+      category: 'Point of Sale for Retail Shops',
+      summary: 'Billing, stock and udhaar for shops in Pakistan, running on the shop’s own computer and working offline.',
+      details: [
+        'A point-of-sale system for shops in Pakistan, built for supermarts and grocery stores, pharmacies, clothing boutiques and general stores.',
+        'The till is driven from the keyboard: scan, enter the quantity and press F10. The bill prints, stock updates and the day’s cash adds up.',
+        'It runs on the shop’s own computer with no server, and keeps working when the internet doesn’t.',
+      ],
+      features: [
+        'Keyboard-driven billing',
+        'Urdu receipts',
+        'FBR-ready invoices with invoice number and QR code',
+        'Udhaar khata with credit limits and WhatsApp reminders',
+        'Stock and purchases, with stock counts by scanning',
+        'Shifts, cash and staff permissions with PIN approvals',
+        'Reports with Excel export',
+        'Automatic backups to USB, email or Google Drive',
+      ],
+      stackLabel: 'Runs on',
+      stack: ['Windows', 'macOS', 'Linux', 'Offline-first'],
+      links: [
+        { label: 'Website', href: 'https://tijarapos.github.io/' },
+        { label: 'Download', href: 'https://github.com/AhsanRao/tijara-pos-releases/releases/latest' },
+      ],
+    },
+    {
+      id: 'ocean',
+      number: '02',
+      name: 'Ocean Panel',
+      category: 'SMS Traffic Management & Payout Platform',
+      summary: 'An SMS traffic management and payout platform that allows users to manage number ranges, monitor delivered SMS traffic, track earnings and manage payouts through a centralized dashboard.',
+      details: [
+        'An SMS traffic management and payout platform that allows users to manage number ranges, monitor delivered SMS traffic, track earnings and manage payouts through a centralized dashboard.',
+        'It is built with Python and Flask on PostgreSQL, with JavaScript in the interface.',
+      ],
+      features: [
+        'SMS traffic monitoring',
+        'Number range management',
+        'User and agent management',
+        'Earnings overview',
+        'Payout tracking',
+        'Reporting and analytics',
+      ],
+      stack: ['Python', 'Flask', 'PostgreSQL', 'JavaScript'],
+      links: [
+        { label: 'Website', href: 'https://oceanpanel.tech/' },
+      ],
+    },
+    {
+      id: 'marketplace',
+      number: '03',
+      name: 'OpenDeal',
+      category: 'Game Goods Marketplace',
+      summary: 'A peer-to-peer marketplace for game coins, account boosting, accounts and farming, where every deal is protected by escrow.',
+      details: [
+        'A peer-to-peer marketplace where gamers, buyers and sellers trade game goods safely, and every deal is protected by escrow.',
+        'Players can trade game currency, items and credits, order boosting for ranks, levels and wins, and buy or sell accounts, paying with USDT through verified sellers.',
+        'It is built with Next.js, React and TypeScript on PostgreSQL.',
+      ],
+      features: [
+        'Game currency, items and credits',
+        'Account boosting for ranks, levels and wins',
+        'Buying and selling game accounts',
+        'Escrow protection on every deal',
+        'Payment with USDT',
+        'Verified sellers',
+      ],
+      stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL'],
+      links: [
+        { label: 'Website', href: 'https://opendeal.tech/' },
+      ],
+    },
+  ];
+
+  /* ===================================================================
+     HELPERS
+     =================================================================== */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const root = document.documentElement;
+  const media = {
+    reduce: matchMedia('(prefers-reduced-motion: reduce)'),
+    lite: matchMedia('(max-width: 760px), (pointer: coarse)'),
+    light: matchMedia('(prefers-color-scheme: light)'),
+  };
+
+  /** Create an element: h('p', { class: 'x', text: 'Hi' }, child, …) */
+  function h(tag, props = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (key === 'class') el.className = value;
+      else if (key === 'text') el.textContent = value;
+      else el.setAttribute(key, value);
+    }
+    el.append(...children.flat().filter(Boolean));
+    return el;
+  }
+
+  const ICONS = {
+    arrow: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    external: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  };
+  function icon(name) {
+    const t = document.createElement('template');
+    t.innerHTML = ICONS[name];
+    return t.content.firstElementChild;
+  }
+
+  const tagList = (items, label) => h('ul', { class: 'tags', 'aria-label': label }, items.map(t => h('li', { text: t })));
+
+  /* ===================================================================
+     TOAST
+     =================================================================== */
+  const toast = (() => {
+    const el = $('#toast');
+    let timer;
+    return (message, type = 'info') => {
+      el.textContent = message;
+      el.classList.toggle('error', type === 'error');
+      el.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => el.classList.remove('show'), 2600);
+    };
+  })();
+
+  /* ===================================================================
+     THEME
+     =================================================================== */
+  (() => {
+    const toggles = $$('[data-theme-toggle]');
+    let switchTimer;
+    const stored = () => {
+      try { const v = localStorage.getItem(CONFIG.themeKey); return v === 'light' || v === 'dark' ? v : null; }
+      catch { return null; }
+    };
+    const apply = theme => {
+      root.dataset.theme = theme;
+      const next = theme === 'light' ? 'dark' : 'light';
+      toggles.forEach(btn => {
+        btn.setAttribute('aria-label', `Switch to ${next} theme`);
+        $('.theme-label', btn).textContent = next === 'light' ? 'Light' : 'Dark';
+      });
+    };
+    apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+
+    toggles.forEach(btn => btn.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.classList.add('theme-switching');
+      apply(theme);
+      try { localStorage.setItem(CONFIG.themeKey, theme); } catch { /* storage unavailable */ }
+      clearTimeout(switchTimer);
+      switchTimer = setTimeout(() => root.classList.remove('theme-switching'), 400);
+    }));
+
+    // Follow the system setting until the visitor makes a choice.
+    media.light.addEventListener('change', e => { if (!stored()) apply(e.matches ? 'light' : 'dark'); });
+  })();
+
+  /* ===================================================================
+     CONTACT: COPY EMAIL & VCARD
+     =================================================================== */
+  const hasEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONFIG.email);
+
+  async function writeClipboard(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch { /* fall through to the legacy method */ }
+    try {
+      const area = h('textarea', { readonly: '', 'aria-hidden': 'true' });
+      area.value = text;
+      area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  (() => {
+    const btn = $('#copy-email');
+    const label = $('.label', btn);
+    let resetTimer;
+    btn.addEventListener('click', async () => {
+      if (!hasEmail()) return toast('The email address has not been added yet.', 'error');
+      const ok = await writeClipboard(CONFIG.email);
+      btn.focus({ preventScroll: true });
+      if (!ok) return toast(`Could not copy. Email: ${CONFIG.email}`, 'error');
+      btn.classList.add('is-done');
+      label.textContent = 'Email copied!';
+      toast('Email copied!');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { btn.classList.remove('is-done'); label.textContent = 'Copy Email'; }, 2200);
+    });
+  })();
+
+  $('#download-card').addEventListener('click', () => {
+    const esc = v => String(v).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, m => `\\${m}`);
+    const lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `N:${esc(PERSON.last)};${esc(PERSON.first)};;;`,
+      `FN:${esc(PERSON.full)}`,
+      `TITLE:${esc(PERSON.title)}`,
+    ];
+    if (hasEmail()) lines.push(`EMAIL;TYPE=INTERNET:${esc(CONFIG.email)}`);
+    lines.push('END:VCARD');
+
+    const url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8' }));
+    const link = h('a', { href: url, download: 'rao-abdul-rehman.vcf', hidden: '' });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast(hasEmail() ? 'Contact card downloaded.' : 'Contact card downloaded (email not added yet).');
+  });
+
+  /* ===================================================================
+     PROJECT CARDS (text comes from PROJECTS, the single source)
+     =================================================================== */
+  const worldOf = id => $(`.world[data-project="${id}"]`);
+  PROJECTS.forEach(p => {
+    $('.world-info', worldOf(p.id)).append(
+      h('p', { class: 'world-meta' }, h('span', { class: 'num', text: p.number }), h('span', { text: p.category })),
+      h('h3', { id: `${p.id}-title`, text: p.name }),
+      h('p', { class: 'world-desc', text: p.summary }),
+      tagList(p.stack, p.stackLabel ? `${p.name}: ${p.stackLabel.toLowerCase()}` : `${p.name} technologies`),
+      h('button', { class: 'view', type: 'button', 'data-open': p.id, 'aria-label': `View details: ${p.name}` },
+        h('span', { text: 'View details' }), icon('arrow')),
+    );
+  });
+
+  /* ===================================================================
+     PORTAL TRANSITION & SCENE STATE
+     One timeline describes every layer. Entering plays it forwards;
+     returning plays the same timeline in reverse, so the way back is
+     literally the journey through the portal run backwards.
+     =================================================================== */
+  const portal = (() => {
+    const els = {
+      aura: $('.aura'),
+      profile: $('#profile-scene'),
+      veil: $('#portal-veil'),
+      field: $('#portal-field'),
+      tunnel: $('#tunnel'),
+      rings: $$('.ring'),
+      core: $('#portal-core'),
+      universe: $('#universe'),
+      space: $('.space'),
+      content: $('.u-inner'),
+      worlds: $$('.world'),
+      chrome: [$('.u-bar'), $('.u-intro')],
+      explore: $('#explore'),
+      title: $('#universe-title'),
+    };
+    const EASE = {
+      out: 'cubic-bezier(.16, 1, .3, 1)',
+      inOut: 'cubic-bezier(.65, 0, .35, 1)',
+      accel: 'cubic-bezier(.55, 0, .8, .3)',
+      soft: 'cubic-bezier(.33, 0, .2, 1)',
+    };
+    // Stage boundaries as fractions of the timeline:
+    // activation → formation → camera movement → reveal (to 1).
+    const STAGE = { activate: .17, form: .47, travel: .79 };
+    const canAnimate = typeof Element.prototype.animate === 'function';
+    const canClip = window.CSS && CSS.supports('clip-path', 'circle(10% at 50% 50%)');
+
+    let state = 'profile'; // profile | entering | universe | leaving
+    let running = [];
+
+    function setScene(scene) {
+      root.dataset.scene = scene;
+      els.profile.inert = scene !== 'profile';
+      els.universe.inert = scene !== 'universe';
+    }
+
+    function buildTimeline() {
+      if (media.reduce.matches) {
+        // Comfortable alternative: a short cross-fade, no camera movement.
+        return {
+          duration: 450,
+          tracks: [
+            [els.profile, [{ opacity: 1 }, { opacity: 0 }]],
+            [els.universe, [{ opacity: 0 }, { opacity: 1 }]],
+          ],
+        };
+      }
+
+      const lite = media.lite.matches;
+      const { activate: A, form: F, travel: C } = STAGE;
+      const blur = px => (lite ? {} : { filter: `blur(${px}px)` });
+      const clip = pct => (canClip ? { clipPath: `circle(${pct}% at 50% 50%)` } : {});
+      const cam = (z, rx, s) => `perspective(1200px) translate3d(0, 0, ${z}px) rotateX(${rx}deg) scale(${s})`;
+      const tilt = lite ? .5 : 1;
+      const tunnel = (rx, ry, z, s) => `translateZ(${z}px) rotateX(${rx * tilt}deg) rotateY(${ry * tilt}deg) scale(${s})`;
+      const rings = els.rings.filter(r => getComputedStyle(r).display !== 'none');
+
+      const tracks = [
+        // Stage 1–3: the surroundings darken into the portal space.
+        [els.veil, [
+          { offset: 0, opacity: 0, easing: EASE.soft },
+          { offset: A, opacity: .6 },
+          { offset: F, opacity: .94 },
+          { offset: .9, opacity: 1, easing: EASE.soft },
+          { offset: 1, opacity: 0 },
+        ]],
+        // The background moves toward the viewer.
+        [els.aura, [
+          { offset: 0, opacity: 1, transform: 'scale(1)' },
+          { offset: F, opacity: .7, transform: 'scale(1.08)', easing: EASE.accel },
+          { offset: C, opacity: 0, transform: 'scale(1.7)' },
+          { offset: 1, opacity: 0, transform: 'scale(1.7)' },
+        ]],
+        // The profile responds with depth, then the camera passes it.
+        [els.profile, [
+          { offset: 0, opacity: 1, transform: cam(0, 0, 1), ...blur(0), easing: EASE.inOut },
+          { offset: A, opacity: 1, transform: cam(-60, 5, .97), ...blur(0), easing: EASE.inOut },
+          { offset: F, opacity: .32, transform: cam(-140, 3, .95), ...blur(1), easing: EASE.accel },
+          { offset: C, opacity: 0, transform: cam(420, 0, 1), ...blur(8) },
+          { offset: 1, opacity: 0, transform: cam(420, 0, 1), ...blur(8) },
+        ]],
+        // Stage 1: a soft energy field gathers at the centre.
+        [els.field, [
+          { offset: 0, opacity: 0, transform: 'scale(.2)', easing: EASE.out },
+          { offset: A, opacity: .95, transform: 'scale(1)' },
+          { offset: F, opacity: .5, transform: 'scale(1.5)', easing: EASE.accel },
+          { offset: C, opacity: 0, transform: 'scale(3)' },
+          { offset: 1, opacity: 0, transform: 'scale(3)' },
+        ]],
+        // Stage 2–3: the tunnel forms, straightens, then rushes past the camera.
+        [els.tunnel, [
+          { offset: 0, transform: tunnel(16, -14, -520, .35), easing: EASE.out },
+          { offset: A, transform: tunnel(14, -12, -440, .62), easing: EASE.inOut },
+          { offset: F, transform: tunnel(9, -7, -160, 1), easing: EASE.accel },
+          { offset: C, transform: tunnel(0, 0, 720, 1), easing: EASE.out },
+          { offset: 1, transform: tunnel(0, 0, 800, 1) },
+        ]],
+        // Concentric rings light up one after another, slowly turning.
+        ...rings.map((ring, i) => {
+          const z = -i * 300;
+          const start = .05 + i * .06;
+          const turn = deg => `translateZ(${z}px) rotate(${deg}deg)`;
+          const spin = (i % 2 ? -1 : 1) * (50 + i * 10);
+          return [ring, [
+            { offset: 0, opacity: 0, transform: turn(i * 24) },
+            { offset: start, opacity: 0 },
+            { offset: start + .12, opacity: 1 },
+            { offset: .82, opacity: 1 },
+            { offset: .9, opacity: 0 },
+            { offset: 1, opacity: 0, transform: turn(i * 24 + spin) },
+          ]];
+        }),
+        // The light at the far end of the tunnel; it gives way to the
+        // universe as the camera moves, rather than flooding the screen.
+        [els.core, [
+          { offset: 0, opacity: 0 },
+          { offset: A, opacity: 0 },
+          { offset: F, opacity: .9 },
+          { offset: (F + C) / 2, opacity: .45 },
+          { offset: C - .03, opacity: 0 },
+          { offset: 1, opacity: 0 },
+        ]],
+        // Stage 3–4: the project universe opens through the portal. Its box
+        // stays full-screen (so the opening is only ever cut by the viewport);
+        // the space and the content inside it approach the camera.
+        [els.universe, [
+          { offset: 0, opacity: 0, ...clip(0), ...blur(6) },
+          { offset: F - .04, opacity: 0, ...clip(5), ...blur(6), easing: EASE.soft },
+          { offset: F + .06, opacity: 1 },
+          { offset: C, ...clip(40), ...blur(3), easing: EASE.out },
+          { offset: .93, ...clip(75), ...blur(0) },
+          { offset: 1, opacity: 1, ...clip(75), ...blur(0) },
+        ]],
+        [els.space, [
+          { offset: 0, transform: 'scale(1.6)' },
+          { offset: F - .04, transform: 'scale(1.6)', easing: EASE.out },
+          { offset: 1, transform: 'scale(1)' },
+        ]],
+        [els.content, [
+          { offset: 0, transform: 'scale(.6)' },
+          { offset: F - .04, transform: 'scale(.6)', easing: EASE.soft },
+          { offset: C, transform: 'scale(.9)', easing: EASE.out },
+          { offset: 1, transform: 'scale(1)' },
+        ]],
+        // Stage 4: interface and projects arrive with a short stagger.
+        ...els.chrome.map(el => [el, [
+          { offset: 0, opacity: 0, transform: 'translateY(-14px)' },
+          { offset: C, opacity: 0, transform: 'translateY(-14px)', easing: EASE.out },
+          { offset: .97, opacity: 1, transform: 'translateY(0)' },
+          { offset: 1, opacity: 1, transform: 'translateY(0)' },
+        ]]),
+        ...els.worlds.map((world, i) => [world, [
+          { offset: 0, opacity: 0, transform: 'translate3d(0, 56px, -180px)' },
+          { offset: C - .02 + i * .04, opacity: 0, transform: 'translate3d(0, 56px, -180px)', easing: EASE.out },
+          { offset: Math.min(.99, .95 + i * .02), opacity: 1, transform: 'translate3d(0, 0, 0)' },
+          { offset: 1, opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        ]]),
+      ];
+      return { duration: lite ? 2500 : 3100, tracks };
+    }
+
+    function play(direction) {
+      if (!canAnimate) return Promise.resolve();
+      const { duration, tracks } = buildTimeline();
+      const total = direction === 'reverse' ? Math.round(duration * .8) : duration;
+      running = tracks.map(([el, frames]) => el.animate(frames, { duration: total, direction, fill: 'both' }));
+      return Promise.all(running.map(a => a.finished)).catch(() => {});
+    }
+
+    // Once a scene is committed in CSS, drop the animation layers so the
+    // page returns to plain, interactive styles (hover effects included).
+    function settle() {
+      running.forEach(a => a.cancel());
+      running = [];
+    }
+
+    async function enter() {
+      if (state !== 'profile') return;
+      state = 'entering';
+      els.explore.classList.add('is-launching');
+      els.universe.scrollTop = 0;
+      setScene('transit');
+      await play('normal');
+      setScene('universe');
+      settle();
+      els.explore.classList.remove('is-launching');
+      state = 'universe';
+      els.title.focus({ preventScroll: true });
+    }
+
+    async function leave() {
+      if (state !== 'universe') return;
+      state = 'leaving';
+      setScene('transit');
+      await play('reverse');
+      setScene('profile');
+      settle();
+      els.universe.scrollTop = 0;
+      state = 'profile';
+      els.explore.focus({ preventScroll: true });
+    }
+
+    setScene('profile');
+    els.explore.addEventListener('click', enter);
+    $$('[data-action="return"]').forEach(btn => btn.addEventListener('click', leave));
+
+    return { enter, leave, get state() { return state; } };
+  })();
+
+  /* ===================================================================
+     PROJECT DETAILS
+     =================================================================== */
+  (() => {
+    const dialog = $('#detail');
+    const shell = $('.detail-shell', dialog);
+    const ui = {
+      media: $('#detail-media'),
+      num: $('#detail-num'),
+      cat: $('#detail-cat'),
+      title: $('#detail-title'),
+      desc: $('#detail-desc'),
+      features: $('#detail-features'),
+      stack: $('#detail-stack'),
+      stackTitle: $('#detail-stack-title'),
+      links: $('#detail-links'),
+      prev: $('#detail-prev'),
+      next: $('#detail-next'),
+    };
+    const canModal = typeof dialog.showModal === 'function';
+    let index = 0;
+
+    function fill(i) {
+      index = (i + PROJECTS.length) % PROJECTS.length;
+      const p = PROJECTS[index];
+      const prev = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
+      const next = PROJECTS[(index + 1) % PROJECTS.length];
+
+      dialog.dataset.project = p.id;
+      ui.media.replaceChildren($('.preview', worldOf(p.id)).cloneNode(true));
+      ui.num.textContent = p.number;
+      ui.cat.textContent = p.category;
+      ui.title.textContent = p.name;
+      ui.desc.replaceChildren(...p.details.map(t => h('p', { text: t })));
+      ui.features.replaceChildren(...p.features.map(f => h('li', { text: f })));
+      ui.stackTitle.textContent = p.stackLabel || 'Technology stack';
+      ui.stack.replaceChildren(...p.stack.map(t => h('li', { text: t })));
+      ui.links.replaceChildren(...p.links.map(l =>
+        h('a', { class: 'pill-btn', href: l.href, target: '_blank', rel: 'noopener noreferrer' }, l.label, icon('external'))));
+      ui.links.hidden = p.links.length === 0;
+      ui.prev.setAttribute('aria-label', `Previous project: ${prev.name}`);
+      ui.next.setAttribute('aria-label', `Next project: ${next.name}`);
+    }
+
+    function open(id) {
+      fill(PROJECTS.findIndex(p => p.id === id));
+      if (dialog.open) return;
+      if (canModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      shell.scrollTop = 0;
+    }
+
+    function close() {
+      if (!dialog.open || dialog.classList.contains('is-closing')) return;
+      const finish = () => {
+        dialog.classList.remove('is-closing');
+        if (canModal) dialog.close(); else { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')); }
+      };
+      if (media.reduce.matches) return finish();
+      dialog.classList.add('is-closing');
+      const fallback = setTimeout(finish, 400);
+      dialog.addEventListener('animationend', () => { clearTimeout(fallback); finish(); }, { once: true });
+    }
+
+    function step(delta) {
+      fill(index + delta);
+      shell.scrollTop = 0;
+      if (!media.reduce.matches) {
+        shell.animate([{ opacity: .3, transform: 'translateX(' + (delta * 14) + 'px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 320, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      }
+    }
+
+    $('.worlds').addEventListener('click', e => {
+      const btn = e.target.closest('[data-open]');
+      if (btn && portal.state === 'universe') open(btn.dataset.open);
+    });
+    $('#detail-close').addEventListener('click', close);
+    ui.prev.addEventListener('click', () => step(-1));
+    ui.next.addEventListener('click', () => step(1));
+    dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    dialog.addEventListener('click', e => { if (e.target === dialog) close(); }); // backdrop
+    // Return focus to the card of the project last shown.
+    dialog.addEventListener('close', () => $('.view', worldOf(PROJECTS[index].id)).focus({ preventScroll: false }));
+
+    // Escape in the universe (with no dialog open) returns to the profile.
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !dialog.open && portal.state === 'universe') portal.leave();
+    });
+  })();
+})();
+</script>
+</body>
+</html>
